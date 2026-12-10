@@ -7,7 +7,7 @@
     "form": {
       "hub.mode": "subscribe",
       "hub.topic": "https://www.youtube.com/xml/feeds/videos.xml?channel_id=UCxxxxxxxxxxxxxxxxxxxxxA",
-      "hub.callback": "https://yt-websub-relay.<your-subdomain>.workers.dev/",
+      "hub.callback": "https://grok-bot-websub-relay.<your-subdomain>.workers.dev/",
       "hub.secret": "[redacted]",
       "hub.lease_seconds": "864000",
       "hub.verify": "async"
@@ -23,7 +23,7 @@
     "form": {
       "hub.mode": "subscribe",
       "hub.topic": "https://www.youtube.com/xml/feeds/videos.xml?channel_id=UCxxxxxxxxxxxxxxxxxxxxxB",
-      "hub.callback": "https://yt-websub-relay.<your-subdomain>.workers.dev/",
+      "hub.callback": "https://grok-bot-websub-relay.<your-subdomain>.workers.dev/",
       "hub.secret": "[redacted]",
       "hub.lease_seconds": "864000",
       "hub.verify": "async"
@@ -39,7 +39,7 @@
     "form": {
       "hub.mode": "subscribe",
       "hub.topic": "https://www.youtube.com/xml/feeds/videos.xml?channel_id=UCxxxxxxxxxxxxxxxxxxxxxA",
-      "hub.callback": "https://yt-websub-relay.<your-subdomain>.workers.dev/",
+      "hub.callback": "https://grok-bot-websub-relay.<your-subdomain>.workers.dev/",
       "hub.secret": "[redacted]",
       "hub.lease_seconds": "864000",
       "hub.verify": "async"
@@ -55,7 +55,7 @@
     "form": {
       "hub.mode": "subscribe",
       "hub.topic": "https://www.youtube.com/xml/feeds/videos.xml?channel_id=UCxxxxxxxxxxxxxxxxxxxxxB",
-      "hub.callback": "https://yt-websub-relay.<your-subdomain>.workers.dev/",
+      "hub.callback": "https://grok-bot-websub-relay.<your-subdomain>.workers.dev/",
       "hub.secret": "[redacted]",
       "hub.lease_seconds": "864000",
       "hub.verify": "async"
@@ -71,7 +71,7 @@
     "form": {
       "hub.mode": "subscribe",
       "hub.topic": "https://www.youtube.com/xml/feeds/videos.xml?channel_id=UCxxxxxxxxxxxxxxxxxxxxxC",
-      "hub.callback": "https://yt-websub-relay.<your-subdomain>.workers.dev/",
+      "hub.callback": "https://grok-bot-websub-relay.<your-subdomain>.workers.dev/",
       "hub.secret": "[redacted]",
       "hub.lease_seconds": "864000",
       "hub.verify": "async"

@@ -15,7 +15,7 @@ Send a signed JSON POST to the Worker's `/test` route to check the forwarding pa
 Preconditions: Run from the repository root with the sample config. The harness signs both manual forms with the synthetic hub secret.
 
 ```sh
-node verification/verify-yt-websub-relay/drive.mjs test-endpoint
+node verification/verify-grok-bot-websub-relay/drive.mjs test-endpoint
 ```
 
 Observed result. Bare and prefixed signatures each yield a verified webhook POST and status 204. The harness observes 400, 401, 413, and 500 with zero calls for the corresponding rejected requests. A target that returns 503 yields a Worker response of 502.

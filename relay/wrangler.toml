@@ -1,4 +1,4 @@
-name = "yt-websub-relay"
+name = "grok-bot-websub-relay"
 main = "worker.js"
 compatibility_date = "2025-01-01"
 
@@ -10,7 +10,7 @@ crons = ["0 3 * * *"]
 CHANNELS = '{"demo_a":{"channelId":"UCxxxxxxxxxxxxxxxxxxxxxA","urlVar":"DEMO_A_URL","tokenVar":"DEMO_A_TOKEN"},"demo_b":{"channelId":"UCxxxxxxxxxxxxxxxxxxxxxB","urlVar":"DEMO_B_URL","tokenVar":"DEMO_B_TOKEN"}}'
 DEMO_A_URL = "https://example.invalid/grok-bot/routine-webhook/demo-a"
 DEMO_B_URL = "https://example.invalid/grok-bot/routine-webhook/demo-b"
-CALLBACK_URL = "https://yt-websub-relay.<your-subdomain>.workers.dev/"
+CALLBACK_URL = "https://grok-bot-websub-relay.<your-subdomain>.workers.dev/"
 
 # Set secrets with these commands from this directory.
 #   wrangler secret put HUB_SECRET

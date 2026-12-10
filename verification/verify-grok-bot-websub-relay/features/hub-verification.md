@@ -14,7 +14,7 @@ The WebSub hub sends its challenge to the Worker callback when a subscription is
 Preconditions: Run from the repository root with the shipped example channels.
 
 ```sh
-node verification/verify-yt-websub-relay/drive.mjs hub-verification
+node verification/verify-grok-bot-websub-relay/drive.mjs hub-verification
 ```
 
 Observed result. Subscribe and unsubscribe return 200 with `demo-challenge`, `text/plain; charset=utf-8`, and `nosniff`. Plain GET, an unsupported mode, an empty challenge, and a duplicate topic return 404. The scenario observes zero forwarded calls.

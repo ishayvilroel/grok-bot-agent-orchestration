@@ -21,4 +21,4 @@ These operating rules guide the coding bot and the bots that dispatch work to it
 | `cloudagent-prompt-quality` | `coding-agent-prompt-quality` |
 | `codex-claude-brainstorm` | `multi-agent-brainstorm` |
 
-The brainstorm name reflects its GitHub Copilot CLI participant. The other five skills retain their source names. See [the relay verification skill](../verification/verify-yt-websub-relay/SKILL.md) for a working example of the project-local format.
+The brainstorm name reflects its GitHub Copilot CLI participant. The other five skills retain their source names. See [the relay verification skill](../verification/verify-grok-bot-websub-relay/SKILL.md) for a working example of the project-local format.

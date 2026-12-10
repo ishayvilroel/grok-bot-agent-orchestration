@@ -39,7 +39,7 @@ async function doctor() {
   assert(parsed instanceof Map && parsed.size >= 2, 'Expected at least two example channels in CHANNELS');
 
   const callback = values.get('CALLBACK_URL');
-  assert(callback === 'https://yt-websub-relay.<your-subdomain>.workers.dev/', 'Use the example CALLBACK_URL');
+  assert(callback === 'https://grok-bot-websub-relay.<your-subdomain>.workers.dev/', 'Use the example CALLBACK_URL');
   const cron = /^crons[ \t]*=[ \t]*\["([^"]+)"\][ \t]*$/m.exec(toml)?.[1];
   assert.equal(cron, '0 3 * * *', 'Expected the daily renewal trigger in relay/wrangler.toml');
 

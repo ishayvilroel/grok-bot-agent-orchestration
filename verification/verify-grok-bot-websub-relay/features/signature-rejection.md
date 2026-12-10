@@ -15,13 +15,13 @@ A sender posts an unsigned or incorrectly signed notification to the callback, o
 Preconditions: Run from the repository root with the example configuration. The harness creates a valid feed as the baseline and then varies its signature, body, and size.
 
 ```sh
-node verification/verify-yt-websub-relay/drive.mjs signature-rejection
+node verification/verify-grok-bot-websub-relay/drive.mjs signature-rejection
 ```
 
 Observed result. Missing, unprefixed, malformed, and mismatched hub signatures and an oversized body return 202 with zero webhook calls.
 
 ```sh
-node verification/verify-yt-websub-relay/drive.mjs test-endpoint
+node verification/verify-grok-bot-websub-relay/drive.mjs test-endpoint
 ```
 
 Observed result. The missing and invalid manual signatures return 401 and the oversized payload returns 413. Those cases cause no webhook calls.

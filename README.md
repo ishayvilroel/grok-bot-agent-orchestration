@@ -24,6 +24,8 @@ You need a Cloudflare account with Workers enabled, the Wrangler CLI, the YouTub
 
 The `CHANNELS` JSON string under `[vars]` defines the two example channels. Each entry has a key such as `demo_a`, a `channelId`, a webhook URL binding (`urlVar`), and a signing key binding (`tokenVar`). Replace the example channel IDs, target URLs, and `CALLBACK_URL` with your deployment values. Adding a channel requires only a new entry and its two bindings. [Wrangler configuration](relay/wrangler.toml)
 
+The example Worker name is `grok-bot-websub-relay`. Choose an unused Worker name in your account before deploying to avoid overwriting an existing Worker.
+
 From the repository root, enter the relay directory, sign in to Cloudflare if needed, and set the secrets when Wrangler prompts for them. Use a generated random value for `HUB_SECRET` and the corresponding routine signing key for each channel token.
 
 ```sh
@@ -40,7 +42,7 @@ wrangler deploy
 Run this Bash example with your callback and channel ID to start a subscription immediately. Enter the same `HUB_SECRET` you set in Wrangler. Repeat for each channel you want to subscribe to before the first scheduled renewal.
 
 ```bash
-callback_url='https://yt-websub-relay.<your-subdomain>.workers.dev/'
+callback_url='https://grok-bot-websub-relay.<your-subdomain>.workers.dev/'
 channel_id='UCxxxxxxxxxxxxxxxxxxxxxA'
 read -rsp 'Hub secret: ' hub_secret
 printf '\n'
@@ -88,11 +90,11 @@ The Worker verifies the hub's `X-Hub-Signature` over the raw body before parsing
 
 ## Test and verify
 
-From the repository root on Node.js 22 or later, run the test suite and the verification skill. Both use synthetic credentials and stub calls to the hub and webhook targets. The verification run records the HTTP responses, signed forwards, and cron renewals. [Verification skill](verification/verify-yt-websub-relay/SKILL.md) · [Example evidence](verification/evidence/latest/run.txt)
+From the repository root on Node.js 22 or later, run the test suite and the verification skill. Both use synthetic credentials and stub calls to the hub and webhook targets. The verification run records the HTTP responses, signed forwards, and cron renewals. [Verification skill](verification/verify-grok-bot-websub-relay/SKILL.md) · [Example evidence](verification/evidence/latest/run.txt)
 
 ```sh
 node --test
-node verification/verify-yt-websub-relay/drive.mjs
+node verification/verify-grok-bot-websub-relay/drive.mjs
 ```
 
 GitHub Actions runs the same test suite on Node.js 22 for pushes and pull requests. [CI workflow](.github/workflows/ci.yml)

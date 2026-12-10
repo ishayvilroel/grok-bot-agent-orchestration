@@ -15,5 +15,5 @@ Run from the repository root with Node.js 22 or later and the example [relay con
 
 - The channel schema, placeholder callback and targets, and URL/token bindings are mapped in [Config-driven channels](config-channels.md). The example deployment has a single `CHANNELS` list in [wrangler.toml](../../../relay/wrangler.toml).
 - The HTTP behavior and external effects are covered by the individual feature files above. The signature and renewal scenarios independently check the HMAC and the hub form fields.
-- The `yt-websub-relay` Worker uses `main = "worker.js"` relative to its Wrangler file. The cron and secret setup are documented in [Cron lease renewal](cron-renewal.md) and [Config-driven channels](config-channels.md).
+- The `grok-bot-websub-relay` Worker uses `main = "worker.js"` relative to its Wrangler file. The cron and secret setup are documented in [Cron lease renewal](cron-renewal.md) and [Config-driven channels](config-channels.md).
 - The dependency-free [Worker tests](../../../test/worker.test.mjs) run with `node --test` from the repository root and cover the preserved route behavior, unknown and extra channels, and missing or invalid configuration.

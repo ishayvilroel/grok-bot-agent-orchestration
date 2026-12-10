@@ -15,7 +15,7 @@ Cloudflare triggers the Worker once a day. Each renewal requests a ten-day lease
 Preconditions: Run from the repository root. Doctor checks the cron expression and example callback. The harness supplies a synthetic hub secret and collects the promise passed to `waitUntil`.
 
 ```sh
-node verification/verify-yt-websub-relay/drive.mjs cron-renewal
+node verification/verify-grok-bot-websub-relay/drive.mjs cron-renewal
 ```
 
 Observed result. Two form-encoded hub POSTs request an 864,000-second lease, one per configured channel. Missing callback or secret triggers zero calls. The stub responds with 202.

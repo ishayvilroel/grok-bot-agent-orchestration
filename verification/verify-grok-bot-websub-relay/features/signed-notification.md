@@ -15,7 +15,7 @@ A configured YouTube channel uploads a video. The WebSub hub sends a signed feed
 Preconditions: Run from the repository root with the shipped example channels. The harness signs the feed with a synthetic hub key and supplies separate synthetic signing keys to both targets.
 
 ```sh
-node verification/verify-yt-websub-relay/drive.mjs signed-notification
+node verification/verify-grok-bot-websub-relay/drive.mjs signed-notification
 ```
 
 Observed result. The Worker returns 204 and sends exactly one signed JSON POST to each target for the two valid entries. The harness verifies the receiver-facing signature against each target's key and the exact body received. A webhook response of 503 still yields 204 on the hub route.
