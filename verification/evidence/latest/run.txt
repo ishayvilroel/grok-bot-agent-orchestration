@@ -1,0 +1,7 @@
+Doctor: Node v22.20.0, Worker entry points imported, CHANNELS parsed (2 channels).
+PASS hub-verification: subscribe and unsubscribe challenges echoed with 200. Plain and malformed requests returned 404.
+PASS signed-notification: valid Atom entries reached their own targets with verified signatures. The hub received 204 even on downstream 503.
+PASS signature-rejection: missing, bare, malformed, and mismatched signatures and an oversized body returned 202 with zero forwards.
+PASS cron-renewal: trigger 0 3 * * * issued 2 form-encoded subscriptions. Missing callback or secret triggered zero calls.
+PASS test-endpoint: bare and prefixed signatures returned 204 with valid forwards. Failure cases returned 400, 401, 413, 500, and 502.
+PASS config-channels: unknown channels stayed inactive. A config-only addition supported GET, POST, /test, and cron. Unusable config made zero external calls.

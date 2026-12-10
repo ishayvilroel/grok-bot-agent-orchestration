@@ -1,0 +1,82 @@
+[
+  {
+    "operation": "daily renewal",
+    "method": "POST",
+    "url": "https://pubsubhubbub.appspot.com/subscribe",
+    "contentType": "application/x-www-form-urlencoded",
+    "form": {
+      "hub.mode": "subscribe",
+      "hub.topic": "https://www.youtube.com/xml/feeds/videos.xml?channel_id=UCxxxxxxxxxxxxxxxxxxxxxA",
+      "hub.callback": "https://yt-websub-relay.<your-subdomain>.workers.dev/",
+      "hub.secret": "[redacted]",
+      "hub.lease_seconds": "864000",
+      "hub.verify": "async"
+    },
+    "hubSecretMatched": true,
+    "responseStatus": 202
+  },
+  {
+    "operation": "daily renewal",
+    "method": "POST",
+    "url": "https://pubsubhubbub.appspot.com/subscribe",
+    "contentType": "application/x-www-form-urlencoded",
+    "form": {
+      "hub.mode": "subscribe",
+      "hub.topic": "https://www.youtube.com/xml/feeds/videos.xml?channel_id=UCxxxxxxxxxxxxxxxxxxxxxB",
+      "hub.callback": "https://yt-websub-relay.<your-subdomain>.workers.dev/",
+      "hub.secret": "[redacted]",
+      "hub.lease_seconds": "864000",
+      "hub.verify": "async"
+    },
+    "hubSecretMatched": true,
+    "responseStatus": 202
+  },
+  {
+    "operation": "config-only renewal expansion",
+    "method": "POST",
+    "url": "https://pubsubhubbub.appspot.com/subscribe",
+    "contentType": "application/x-www-form-urlencoded",
+    "form": {
+      "hub.mode": "subscribe",
+      "hub.topic": "https://www.youtube.com/xml/feeds/videos.xml?channel_id=UCxxxxxxxxxxxxxxxxxxxxxA",
+      "hub.callback": "https://yt-websub-relay.<your-subdomain>.workers.dev/",
+      "hub.secret": "[redacted]",
+      "hub.lease_seconds": "864000",
+      "hub.verify": "async"
+    },
+    "hubSecretMatched": true,
+    "responseStatus": 202
+  },
+  {
+    "operation": "config-only renewal expansion",
+    "method": "POST",
+    "url": "https://pubsubhubbub.appspot.com/subscribe",
+    "contentType": "application/x-www-form-urlencoded",
+    "form": {
+      "hub.mode": "subscribe",
+      "hub.topic": "https://www.youtube.com/xml/feeds/videos.xml?channel_id=UCxxxxxxxxxxxxxxxxxxxxxB",
+      "hub.callback": "https://yt-websub-relay.<your-subdomain>.workers.dev/",
+      "hub.secret": "[redacted]",
+      "hub.lease_seconds": "864000",
+      "hub.verify": "async"
+    },
+    "hubSecretMatched": true,
+    "responseStatus": 202
+  },
+  {
+    "operation": "config-only renewal expansion",
+    "method": "POST",
+    "url": "https://pubsubhubbub.appspot.com/subscribe",
+    "contentType": "application/x-www-form-urlencoded",
+    "form": {
+      "hub.mode": "subscribe",
+      "hub.topic": "https://www.youtube.com/xml/feeds/videos.xml?channel_id=UCxxxxxxxxxxxxxxxxxxxxxC",
+      "hub.callback": "https://yt-websub-relay.<your-subdomain>.workers.dev/",
+      "hub.secret": "[redacted]",
+      "hub.lease_seconds": "864000",
+      "hub.verify": "async"
+    },
+    "hubSecretMatched": true,
+    "responseStatus": 202
+  }
+]

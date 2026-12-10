@@ -1,0 +1,114 @@
+[
+  {
+    "operation": "signed Atom feed",
+    "method": "POST",
+    "url": "https://example.invalid/grok-bot/routine-webhook/demo-b",
+    "contentType": "application/json",
+    "headers": {
+      "x-relay-signature": "[redacted]"
+    },
+    "relayTimestamp": 1796894879,
+    "signatureVerified": true,
+    "authorizationPresent": false,
+    "body": "{\"video_id\":\"demoVideo02\",\"channel_id\":\"UCxxxxxxxxxxxxxxxxxxxxxB\",\"source\":\"websub\"}",
+    "responseStatus": 204
+  },
+  {
+    "operation": "signed Atom feed",
+    "method": "POST",
+    "url": "https://example.invalid/grok-bot/routine-webhook/demo-a",
+    "contentType": "application/json",
+    "headers": {
+      "x-relay-signature": "[redacted]"
+    },
+    "relayTimestamp": 1796894879,
+    "signatureVerified": true,
+    "authorizationPresent": false,
+    "body": "{\"video_id\":\"demoVideo01\",\"channel_id\":\"UCxxxxxxxxxxxxxxxxxxxxxA\",\"source\":\"websub\"}",
+    "responseStatus": 204
+  },
+  {
+    "operation": "signed Atom feed with downstream error",
+    "method": "POST",
+    "url": "https://example.invalid/grok-bot/routine-webhook/demo-a",
+    "contentType": "application/json",
+    "headers": {
+      "x-relay-signature": "[redacted]"
+    },
+    "relayTimestamp": 1796894879,
+    "signatureVerified": true,
+    "authorizationPresent": false,
+    "body": "{\"video_id\":\"demoVideo01\",\"channel_id\":\"UCxxxxxxxxxxxxxxxxxxxxxA\",\"source\":\"websub\"}",
+    "responseStatus": 503
+  },
+  {
+    "operation": "manual bare signature",
+    "method": "POST",
+    "url": "https://example.invalid/grok-bot/routine-webhook/demo-a",
+    "contentType": "application/json",
+    "headers": {
+      "x-relay-signature": "[redacted]"
+    },
+    "relayTimestamp": 1796894879,
+    "signatureVerified": true,
+    "authorizationPresent": false,
+    "body": "{\"video_id\":\"demoVideo01\",\"channel_id\":\"UCxxxxxxxxxxxxxxxxxxxxxA\",\"source\":\"websub\"}",
+    "responseStatus": 204
+  },
+  {
+    "operation": "manual prefixed signature",
+    "method": "POST",
+    "url": "https://example.invalid/grok-bot/routine-webhook/demo-b",
+    "contentType": "application/json",
+    "headers": {
+      "x-relay-signature": "[redacted]"
+    },
+    "relayTimestamp": 1796894879,
+    "signatureVerified": true,
+    "authorizationPresent": false,
+    "body": "{\"video_id\":\"demoVideo02\",\"channel_id\":\"UCxxxxxxxxxxxxxxxxxxxxxB\",\"source\":\"websub\"}",
+    "responseStatus": 204
+  },
+  {
+    "operation": "manual downstream error",
+    "method": "POST",
+    "url": "https://example.invalid/grok-bot/routine-webhook/demo-a",
+    "contentType": "application/json",
+    "headers": {
+      "x-relay-signature": "[redacted]"
+    },
+    "relayTimestamp": 1796894879,
+    "signatureVerified": true,
+    "authorizationPresent": false,
+    "body": "{\"video_id\":\"demoVideo01\",\"channel_id\":\"UCxxxxxxxxxxxxxxxxxxxxxA\",\"source\":\"websub\"}",
+    "responseStatus": 503
+  },
+  {
+    "operation": "config-only notification channel",
+    "method": "POST",
+    "url": "https://example.invalid/grok-bot/routine-webhook/demo-extra",
+    "contentType": "application/json",
+    "headers": {
+      "x-relay-signature": "[redacted]"
+    },
+    "relayTimestamp": 1796894879,
+    "signatureVerified": true,
+    "authorizationPresent": false,
+    "body": "{\"video_id\":\"demoVideo01\",\"channel_id\":\"UCxxxxxxxxxxxxxxxxxxxxxC\",\"source\":\"websub\"}",
+    "responseStatus": 204
+  },
+  {
+    "operation": "config-only manual channel",
+    "method": "POST",
+    "url": "https://example.invalid/grok-bot/routine-webhook/demo-extra",
+    "contentType": "application/json",
+    "headers": {
+      "x-relay-signature": "[redacted]"
+    },
+    "relayTimestamp": 1796894879,
+    "signatureVerified": true,
+    "authorizationPresent": false,
+    "body": "{\"video_id\":\"demoVideo02\",\"channel_id\":\"UCxxxxxxxxxxxxxxxxxxxxxC\",\"source\":\"websub\"}",
+    "responseStatus": 204
+  }
+]

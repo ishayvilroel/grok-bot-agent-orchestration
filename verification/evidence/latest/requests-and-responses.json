@@ -1,0 +1,679 @@
+[
+  {
+    "operation": "subscribe challenge",
+    "request": {
+      "method": "GET",
+      "url": "https://relay.example.invalid/?hub.mode=subscribe&hub.topic=https%3A%2F%2Fwww.youtube.com%2Fxml%2Ffeeds%2Fvideos.xml%3Fchannel_id%3DUCxxxxxxxxxxxxxxxxxxxxxA&hub.challenge=demo-challenge",
+      "headers": {},
+      "bodyBytes": 0,
+      "body": ""
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "x-content-type-options": "nosniff"
+      },
+      "body": "demo-challenge"
+    }
+  },
+  {
+    "operation": "unsubscribe challenge",
+    "request": {
+      "method": "GET",
+      "url": "https://relay.example.invalid/?hub.mode=unsubscribe&hub.topic=https%3A%2F%2Fwww.youtube.com%2Fxml%2Ffeeds%2Fvideos.xml%3Fchannel_id%3DUCxxxxxxxxxxxxxxxxxxxxxB&hub.challenge=demo-challenge",
+      "headers": {},
+      "bodyBytes": 0,
+      "body": ""
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "x-content-type-options": "nosniff"
+      },
+      "body": "demo-challenge"
+    }
+  },
+  {
+    "operation": "plain GET",
+    "request": {
+      "method": "GET",
+      "url": "https://relay.example.invalid/",
+      "headers": {},
+      "bodyBytes": 0,
+      "body": ""
+    },
+    "response": {
+      "status": 404,
+      "headers": {},
+      "body": ""
+    }
+  },
+  {
+    "operation": "unexpected verification mode",
+    "request": {
+      "method": "GET",
+      "url": "https://relay.example.invalid/?hub.mode=other&hub.topic=https%3A%2F%2Fwww.youtube.com%2Fxml%2Ffeeds%2Fvideos.xml%3Fchannel_id%3DUCxxxxxxxxxxxxxxxxxxxxxA&hub.challenge=demo-challenge",
+      "headers": {},
+      "bodyBytes": 0,
+      "body": ""
+    },
+    "response": {
+      "status": 404,
+      "headers": {},
+      "body": ""
+    }
+  },
+  {
+    "operation": "empty verification challenge",
+    "request": {
+      "method": "GET",
+      "url": "https://relay.example.invalid/?hub.mode=subscribe&hub.topic=https%3A%2F%2Fwww.youtube.com%2Fxml%2Ffeeds%2Fvideos.xml%3Fchannel_id%3DUCxxxxxxxxxxxxxxxxxxxxxA&hub.challenge=",
+      "headers": {},
+      "bodyBytes": 0,
+      "body": ""
+    },
+    "response": {
+      "status": 404,
+      "headers": {},
+      "body": ""
+    }
+  },
+  {
+    "operation": "duplicate topic",
+    "request": {
+      "method": "GET",
+      "url": "https://relay.example.invalid/?hub.mode=subscribe&hub.topic=https%3A%2F%2Fwww.youtube.com%2Fxml%2Ffeeds%2Fvideos.xml%3Fchannel_id%3DUCxxxxxxxxxxxxxxxxxxxxxA&hub.challenge=demo-challenge&hub.topic=https%3A%2F%2Fwww.youtube.com%2Fxml%2Ffeeds%2Fvideos.xml%3Fchannel_id%3DUCxxxxxxxxxxxxxxxxxxxxxA",
+      "headers": {},
+      "bodyBytes": 0,
+      "body": ""
+    },
+    "response": {
+      "status": 404,
+      "headers": {},
+      "body": ""
+    }
+  },
+  {
+    "operation": "signed Atom feed",
+    "request": {
+      "method": "POST",
+      "url": "https://relay.example.invalid/",
+      "headers": {
+        "content-type": "application/atom+xml",
+        "x-hub-signature": "[redacted]"
+      },
+      "bodyBytes": 648,
+      "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><feed xmlns=\"http://www.w3.org/2005/Atom\" xmlns:yt=\"http://www.youtube.com/xml/schemas/2015\" xmlns:at=\"http://purl.org/atompub/tombstones/1.0\"><entry><yt:channelId>UCxxxxxxxxxxxxxxxxxxxxxA</yt:channelId><yt:videoId>demoVideo01</yt:videoId></entry><at:deleted-entry ref=\"demo-tombstone\"/><!-- <entry><yt:channelId>UCxxxxxxxxxxxxxxxxxxxxxA</yt:channelId><yt:videoId>demoVideo02</yt:videoId></entry> --><entry><yt:channelId>UCxxxxxxxxxxxxxxxxxxxxxA</yt:channelId><yt:videoId>bad-id</yt:videoId></entry><entry><yt:channelId>UCxxxxxxxxxxxxxxxxxxxxxB</yt:channelId><yt:videoId>demoVideo02</yt:videoId></entry></feed>"
+    },
+    "response": {
+      "status": 204,
+      "headers": {},
+      "body": ""
+    }
+  },
+  {
+    "operation": "signed Atom feed with downstream error",
+    "request": {
+      "method": "POST",
+      "url": "https://relay.example.invalid/",
+      "headers": {
+        "content-type": "application/atom+xml",
+        "x-hub-signature": "[redacted]"
+      },
+      "bodyBytes": 292,
+      "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><feed xmlns=\"http://www.w3.org/2005/Atom\" xmlns:yt=\"http://www.youtube.com/xml/schemas/2015\" xmlns:at=\"http://purl.org/atompub/tombstones/1.0\"><entry><yt:channelId>UCxxxxxxxxxxxxxxxxxxxxxA</yt:channelId><yt:videoId>demoVideo01</yt:videoId></entry></feed>"
+    },
+    "response": {
+      "status": 204,
+      "headers": {},
+      "body": ""
+    }
+  },
+  {
+    "operation": "missing hub signature",
+    "request": {
+      "method": "POST",
+      "url": "https://relay.example.invalid/",
+      "headers": {
+        "content-type": "application/atom+xml"
+      },
+      "bodyBytes": 292,
+      "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><feed xmlns=\"http://www.w3.org/2005/Atom\" xmlns:yt=\"http://www.youtube.com/xml/schemas/2015\" xmlns:at=\"http://purl.org/atompub/tombstones/1.0\"><entry><yt:channelId>UCxxxxxxxxxxxxxxxxxxxxxA</yt:channelId><yt:videoId>demoVideo01</yt:videoId></entry></feed>"
+    },
+    "response": {
+      "status": 202,
+      "headers": {},
+      "body": ""
+    }
+  },
+  {
+    "operation": "bare hub signature",
+    "request": {
+      "method": "POST",
+      "url": "https://relay.example.invalid/",
+      "headers": {
+        "content-type": "application/atom+xml",
+        "x-hub-signature": "[redacted]"
+      },
+      "bodyBytes": 292,
+      "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><feed xmlns=\"http://www.w3.org/2005/Atom\" xmlns:yt=\"http://www.youtube.com/xml/schemas/2015\" xmlns:at=\"http://purl.org/atompub/tombstones/1.0\"><entry><yt:channelId>UCxxxxxxxxxxxxxxxxxxxxxA</yt:channelId><yt:videoId>demoVideo01</yt:videoId></entry></feed>"
+    },
+    "response": {
+      "status": 202,
+      "headers": {},
+      "body": ""
+    }
+  },
+  {
+    "operation": "invalid hub signature",
+    "request": {
+      "method": "POST",
+      "url": "https://relay.example.invalid/",
+      "headers": {
+        "content-type": "application/atom+xml",
+        "x-hub-signature": "[redacted]"
+      },
+      "bodyBytes": 292,
+      "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><feed xmlns=\"http://www.w3.org/2005/Atom\" xmlns:yt=\"http://www.youtube.com/xml/schemas/2015\" xmlns:at=\"http://purl.org/atompub/tombstones/1.0\"><entry><yt:channelId>UCxxxxxxxxxxxxxxxxxxxxxA</yt:channelId><yt:videoId>demoVideo01</yt:videoId></entry></feed>"
+    },
+    "response": {
+      "status": 202,
+      "headers": {},
+      "body": ""
+    }
+  },
+  {
+    "operation": "body changed after signing",
+    "request": {
+      "method": "POST",
+      "url": "https://relay.example.invalid/",
+      "headers": {
+        "content-type": "application/atom+xml",
+        "x-hub-signature": "[redacted]"
+      },
+      "bodyBytes": 293,
+      "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><feed xmlns=\"http://www.w3.org/2005/Atom\" xmlns:yt=\"http://www.youtube.com/xml/schemas/2015\" xmlns:at=\"http://purl.org/atompub/tombstones/1.0\"><entry><yt:channelId>UCxxxxxxxxxxxxxxxxxxxxxA</yt:channelId><yt:videoId>demoVideo01</yt:videoId></entry></feed> "
+    },
+    "response": {
+      "status": 202,
+      "headers": {},
+      "body": ""
+    }
+  },
+  {
+    "operation": "oversized hub body",
+    "request": {
+      "method": "POST",
+      "url": "https://relay.example.invalid/",
+      "headers": {
+        "content-type": "application/atom+xml",
+        "x-hub-signature": "[redacted]"
+      },
+      "bodyBytes": 65537,
+      "body": "[omitted oversized fixture]"
+    },
+    "response": {
+      "status": 202,
+      "headers": {},
+      "body": ""
+    }
+  },
+  {
+    "operation": "manual bare signature",
+    "request": {
+      "method": "POST",
+      "url": "https://relay.example.invalid/test",
+      "headers": {
+        "content-type": "application/json",
+        "x-test-signature": "[redacted]"
+      },
+      "bodyBytes": 66,
+      "body": "{\"channel_id\":\"UCxxxxxxxxxxxxxxxxxxxxxA\",\"video_id\":\"demoVideo01\"}"
+    },
+    "response": {
+      "status": 204,
+      "headers": {},
+      "body": ""
+    }
+  },
+  {
+    "operation": "manual prefixed signature",
+    "request": {
+      "method": "POST",
+      "url": "https://relay.example.invalid/test",
+      "headers": {
+        "content-type": "application/json",
+        "x-test-signature": "[redacted]"
+      },
+      "bodyBytes": 66,
+      "body": "{\"channel_id\":\"UCxxxxxxxxxxxxxxxxxxxxxB\",\"video_id\":\"demoVideo02\"}"
+    },
+    "response": {
+      "status": 204,
+      "headers": {},
+      "body": ""
+    }
+  },
+  {
+    "operation": "manual missing signature",
+    "request": {
+      "method": "POST",
+      "url": "https://relay.example.invalid/test",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "bodyBytes": 66,
+      "body": "{\"channel_id\":\"UCxxxxxxxxxxxxxxxxxxxxxA\",\"video_id\":\"demoVideo01\"}"
+    },
+    "response": {
+      "status": 401,
+      "headers": {
+        "content-type": "text/plain;charset=UTF-8"
+      },
+      "body": "unauthorized\n"
+    }
+  },
+  {
+    "operation": "manual invalid signature",
+    "request": {
+      "method": "POST",
+      "url": "https://relay.example.invalid/test",
+      "headers": {
+        "content-type": "application/json",
+        "x-test-signature": "[redacted]"
+      },
+      "bodyBytes": 66,
+      "body": "{\"channel_id\":\"UCxxxxxxxxxxxxxxxxxxxxxA\",\"video_id\":\"demoVideo01\"}"
+    },
+    "response": {
+      "status": 401,
+      "headers": {
+        "content-type": "text/plain;charset=UTF-8"
+      },
+      "body": "unauthorized\n"
+    }
+  },
+  {
+    "operation": "manual malformed JSON",
+    "request": {
+      "method": "POST",
+      "url": "https://relay.example.invalid/test",
+      "headers": {
+        "content-type": "application/json",
+        "x-test-signature": "[redacted]"
+      },
+      "bodyBytes": 1,
+      "body": "{"
+    },
+    "response": {
+      "status": 400,
+      "headers": {
+        "content-type": "text/plain;charset=UTF-8"
+      },
+      "body": "invalid JSON\n"
+    }
+  },
+  {
+    "operation": "manual bad video ID",
+    "request": {
+      "method": "POST",
+      "url": "https://relay.example.invalid/test",
+      "headers": {
+        "content-type": "application/json",
+        "x-test-signature": "[redacted]"
+      },
+      "bodyBytes": 61,
+      "body": "{\"channel_id\":\"UCxxxxxxxxxxxxxxxxxxxxxA\",\"video_id\":\"bad-id\"}"
+    },
+    "response": {
+      "status": 400,
+      "headers": {
+        "content-type": "text/plain;charset=UTF-8"
+      },
+      "body": "invalid video_id or channel_id\n"
+    }
+  },
+  {
+    "operation": "manual oversized body",
+    "request": {
+      "method": "POST",
+      "url": "https://relay.example.invalid/test",
+      "headers": {
+        "content-type": "application/json",
+        "x-test-signature": "[redacted]"
+      },
+      "bodyBytes": 65537,
+      "body": "[omitted oversized fixture]"
+    },
+    "response": {
+      "status": 413,
+      "headers": {
+        "content-type": "text/plain;charset=UTF-8"
+      },
+      "body": "payload too large\n"
+    }
+  },
+  {
+    "operation": "manual missing channel token",
+    "request": {
+      "method": "POST",
+      "url": "https://relay.example.invalid/test",
+      "headers": {
+        "content-type": "application/json",
+        "x-test-signature": "[redacted]"
+      },
+      "bodyBytes": 66,
+      "body": "{\"channel_id\":\"UCxxxxxxxxxxxxxxxxxxxxxA\",\"video_id\":\"demoVideo01\"}"
+    },
+    "response": {
+      "status": 500,
+      "headers": {
+        "content-type": "text/plain;charset=UTF-8"
+      },
+      "body": "channel not configured\n"
+    }
+  },
+  {
+    "operation": "manual downstream error",
+    "request": {
+      "method": "POST",
+      "url": "https://relay.example.invalid/test",
+      "headers": {
+        "content-type": "application/json",
+        "x-test-signature": "[redacted]"
+      },
+      "bodyBytes": 66,
+      "body": "{\"channel_id\":\"UCxxxxxxxxxxxxxxxxxxxxxA\",\"video_id\":\"demoVideo01\"}"
+    },
+    "response": {
+      "status": 502,
+      "headers": {
+        "content-type": "text/plain;charset=UTF-8"
+      },
+      "body": "downstream failed: 503\n"
+    }
+  },
+  {
+    "operation": "unknown topic",
+    "request": {
+      "method": "GET",
+      "url": "https://relay.example.invalid/?hub.mode=subscribe&hub.topic=https%3A%2F%2Fwww.youtube.com%2Fxml%2Ffeeds%2Fvideos.xml%3Fchannel_id%3DUCxxxxxxxxxxxxxxxxxxxxxZ&hub.challenge=demo-challenge",
+      "headers": {},
+      "bodyBytes": 0,
+      "body": ""
+    },
+    "response": {
+      "status": 404,
+      "headers": {},
+      "body": ""
+    }
+  },
+  {
+    "operation": "unknown notification channel",
+    "request": {
+      "method": "POST",
+      "url": "https://relay.example.invalid/",
+      "headers": {
+        "content-type": "application/atom+xml",
+        "x-hub-signature": "[redacted]"
+      },
+      "bodyBytes": 292,
+      "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><feed xmlns=\"http://www.w3.org/2005/Atom\" xmlns:yt=\"http://www.youtube.com/xml/schemas/2015\" xmlns:at=\"http://purl.org/atompub/tombstones/1.0\"><entry><yt:channelId>UCxxxxxxxxxxxxxxxxxxxxxZ</yt:channelId><yt:videoId>demoVideo01</yt:videoId></entry></feed>"
+    },
+    "response": {
+      "status": 204,
+      "headers": {},
+      "body": ""
+    }
+  },
+  {
+    "operation": "unknown manual channel",
+    "request": {
+      "method": "POST",
+      "url": "https://relay.example.invalid/test",
+      "headers": {
+        "content-type": "application/json",
+        "x-test-signature": "[redacted]"
+      },
+      "bodyBytes": 66,
+      "body": "{\"channel_id\":\"UCxxxxxxxxxxxxxxxxxxxxxZ\",\"video_id\":\"demoVideo01\"}"
+    },
+    "response": {
+      "status": 400,
+      "headers": {
+        "content-type": "text/plain;charset=UTF-8"
+      },
+      "body": "invalid video_id or channel_id\n"
+    }
+  },
+  {
+    "operation": "config-only topic",
+    "request": {
+      "method": "GET",
+      "url": "https://relay.example.invalid/?hub.mode=subscribe&hub.topic=https%3A%2F%2Fwww.youtube.com%2Fxml%2Ffeeds%2Fvideos.xml%3Fchannel_id%3DUCxxxxxxxxxxxxxxxxxxxxxC&hub.challenge=demo-challenge",
+      "headers": {},
+      "bodyBytes": 0,
+      "body": ""
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "x-content-type-options": "nosniff"
+      },
+      "body": "demo-challenge"
+    }
+  },
+  {
+    "operation": "config-only notification channel",
+    "request": {
+      "method": "POST",
+      "url": "https://relay.example.invalid/",
+      "headers": {
+        "content-type": "application/atom+xml",
+        "x-hub-signature": "[redacted]"
+      },
+      "bodyBytes": 292,
+      "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><feed xmlns=\"http://www.w3.org/2005/Atom\" xmlns:yt=\"http://www.youtube.com/xml/schemas/2015\" xmlns:at=\"http://purl.org/atompub/tombstones/1.0\"><entry><yt:channelId>UCxxxxxxxxxxxxxxxxxxxxxC</yt:channelId><yt:videoId>demoVideo01</yt:videoId></entry></feed>"
+    },
+    "response": {
+      "status": 204,
+      "headers": {},
+      "body": ""
+    }
+  },
+  {
+    "operation": "config-only manual channel",
+    "request": {
+      "method": "POST",
+      "url": "https://relay.example.invalid/test",
+      "headers": {
+        "content-type": "application/json",
+        "x-test-signature": "[redacted]"
+      },
+      "bodyBytes": 66,
+      "body": "{\"channel_id\":\"UCxxxxxxxxxxxxxxxxxxxxxC\",\"video_id\":\"demoVideo02\"}"
+    },
+    "response": {
+      "status": 204,
+      "headers": {},
+      "body": ""
+    }
+  },
+  {
+    "operation": "extra topic remains absent from original config",
+    "request": {
+      "method": "GET",
+      "url": "https://relay.example.invalid/?hub.mode=subscribe&hub.topic=https%3A%2F%2Fwww.youtube.com%2Fxml%2Ffeeds%2Fvideos.xml%3Fchannel_id%3DUCxxxxxxxxxxxxxxxxxxxxxC&hub.challenge=demo-challenge",
+      "headers": {},
+      "bodyBytes": 0,
+      "body": ""
+    },
+    "response": {
+      "status": 404,
+      "headers": {},
+      "body": ""
+    }
+  },
+  {
+    "operation": "missing config GET",
+    "request": {
+      "method": "GET",
+      "url": "https://relay.example.invalid/?hub.mode=subscribe&hub.topic=https%3A%2F%2Fwww.youtube.com%2Fxml%2Ffeeds%2Fvideos.xml%3Fchannel_id%3DUCxxxxxxxxxxxxxxxxxxxxxA&hub.challenge=demo-challenge",
+      "headers": {},
+      "bodyBytes": 0,
+      "body": ""
+    },
+    "response": {
+      "status": 404,
+      "headers": {},
+      "body": ""
+    }
+  },
+  {
+    "operation": "missing config notification",
+    "request": {
+      "method": "POST",
+      "url": "https://relay.example.invalid/",
+      "headers": {
+        "content-type": "application/atom+xml",
+        "x-hub-signature": "[redacted]"
+      },
+      "bodyBytes": 292,
+      "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><feed xmlns=\"http://www.w3.org/2005/Atom\" xmlns:yt=\"http://www.youtube.com/xml/schemas/2015\" xmlns:at=\"http://purl.org/atompub/tombstones/1.0\"><entry><yt:channelId>UCxxxxxxxxxxxxxxxxxxxxxA</yt:channelId><yt:videoId>demoVideo01</yt:videoId></entry></feed>"
+    },
+    "response": {
+      "status": 202,
+      "headers": {},
+      "body": ""
+    }
+  },
+  {
+    "operation": "missing config manual request",
+    "request": {
+      "method": "POST",
+      "url": "https://relay.example.invalid/test",
+      "headers": {
+        "content-type": "application/json",
+        "x-test-signature": "[redacted]"
+      },
+      "bodyBytes": 66,
+      "body": "{\"channel_id\":\"UCxxxxxxxxxxxxxxxxxxxxxA\",\"video_id\":\"demoVideo01\"}"
+    },
+    "response": {
+      "status": 500,
+      "headers": {
+        "content-type": "text/plain;charset=UTF-8"
+      },
+      "body": "channel configuration unavailable\n"
+    }
+  },
+  {
+    "operation": "malformed config GET",
+    "request": {
+      "method": "GET",
+      "url": "https://relay.example.invalid/?hub.mode=subscribe&hub.topic=https%3A%2F%2Fwww.youtube.com%2Fxml%2Ffeeds%2Fvideos.xml%3Fchannel_id%3DUCxxxxxxxxxxxxxxxxxxxxxA&hub.challenge=demo-challenge",
+      "headers": {},
+      "bodyBytes": 0,
+      "body": ""
+    },
+    "response": {
+      "status": 404,
+      "headers": {},
+      "body": ""
+    }
+  },
+  {
+    "operation": "malformed config notification",
+    "request": {
+      "method": "POST",
+      "url": "https://relay.example.invalid/",
+      "headers": {
+        "content-type": "application/atom+xml",
+        "x-hub-signature": "[redacted]"
+      },
+      "bodyBytes": 292,
+      "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><feed xmlns=\"http://www.w3.org/2005/Atom\" xmlns:yt=\"http://www.youtube.com/xml/schemas/2015\" xmlns:at=\"http://purl.org/atompub/tombstones/1.0\"><entry><yt:channelId>UCxxxxxxxxxxxxxxxxxxxxxA</yt:channelId><yt:videoId>demoVideo01</yt:videoId></entry></feed>"
+    },
+    "response": {
+      "status": 202,
+      "headers": {},
+      "body": ""
+    }
+  },
+  {
+    "operation": "malformed config manual request",
+    "request": {
+      "method": "POST",
+      "url": "https://relay.example.invalid/test",
+      "headers": {
+        "content-type": "application/json",
+        "x-test-signature": "[redacted]"
+      },
+      "bodyBytes": 66,
+      "body": "{\"channel_id\":\"UCxxxxxxxxxxxxxxxxxxxxxA\",\"video_id\":\"demoVideo01\"}"
+    },
+    "response": {
+      "status": 500,
+      "headers": {
+        "content-type": "text/plain;charset=UTF-8"
+      },
+      "body": "channel configuration unavailable\n"
+    }
+  },
+  {
+    "operation": "empty config GET",
+    "request": {
+      "method": "GET",
+      "url": "https://relay.example.invalid/?hub.mode=subscribe&hub.topic=https%3A%2F%2Fwww.youtube.com%2Fxml%2Ffeeds%2Fvideos.xml%3Fchannel_id%3DUCxxxxxxxxxxxxxxxxxxxxxA&hub.challenge=demo-challenge",
+      "headers": {},
+      "bodyBytes": 0,
+      "body": ""
+    },
+    "response": {
+      "status": 404,
+      "headers": {},
+      "body": ""
+    }
+  },
+  {
+    "operation": "empty config notification",
+    "request": {
+      "method": "POST",
+      "url": "https://relay.example.invalid/",
+      "headers": {
+        "content-type": "application/atom+xml",
+        "x-hub-signature": "[redacted]"
+      },
+      "bodyBytes": 292,
+      "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><feed xmlns=\"http://www.w3.org/2005/Atom\" xmlns:yt=\"http://www.youtube.com/xml/schemas/2015\" xmlns:at=\"http://purl.org/atompub/tombstones/1.0\"><entry><yt:channelId>UCxxxxxxxxxxxxxxxxxxxxxA</yt:channelId><yt:videoId>demoVideo01</yt:videoId></entry></feed>"
+    },
+    "response": {
+      "status": 202,
+      "headers": {},
+      "body": ""
+    }
+  },
+  {
+    "operation": "empty config manual request",
+    "request": {
+      "method": "POST",
+      "url": "https://relay.example.invalid/test",
+      "headers": {
+        "content-type": "application/json",
+        "x-test-signature": "[redacted]"
+      },
+      "bodyBytes": 66,
+      "body": "{\"channel_id\":\"UCxxxxxxxxxxxxxxxxxxxxxA\",\"video_id\":\"demoVideo01\"}"
+    },
+    "response": {
+      "status": 500,
+      "headers": {
+        "content-type": "text/plain;charset=UTF-8"
+      },
+      "body": "channel configuration unavailable\n"
+    }
+  }
+]
